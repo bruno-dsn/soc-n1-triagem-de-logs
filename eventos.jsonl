@@ -1,0 +1,10 @@
+{"id":"F01","ts":"2027-02-03T12:00:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"falha"}
+{"id":"F02","ts":"2027-02-03T12:02:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"falha"}
+{"id":"F03","ts":"2027-02-03T09:03:00-03:00","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"falha"}
+{"id":"F04","ts":"2027-02-03T12:04:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"falha"}
+{"id":"F05","ts":"2027-02-03T12:08:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"falha"}
+{"id":"S01","ts":"2027-02-03T12:10:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"sucesso"}
+{"id":"S02","ts":"2027-02-03T12:11:00Z","host":"portal-lab","conta":"ana-demo","origem":"192.0.2.25","resultado":"sucesso"}
+{"id":"F06","ts":"2027-02-03T12:04:30Z","host":"portal-lab","conta":"bruno-demo","origem":"198.51.100.10","resultado":"falha"}
+{"id":"F07","ts":"2027-02-03T12:06:00Z","host":"portal-lab","conta":"bruno-demo","origem":"198.51.100.10","resultado":"falha"}
+{"id":"S03","ts":"2027-02-03T12:07:00Z","host":"portal-lab","conta":"bruno-demo","origem":"198.51.100.10","resultado":"sucesso"}
