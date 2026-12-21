@@ -1,5 +1,29 @@
 # SOC N1 · Triagem de autenticação
 
+**O que muda quando a mesma sequência de logins ocorre durante uma manutenção?** Compare duas leituras de S01 sem alterar as dez linhas originais. O contexto adicional é fictício e aparece apenas no app.
+
+![Seis eventos de autenticação e o dispositivo NB-19](SOC.png)
+
+## Reproduza a decisão
+
+1. Em **Dispositivo novo**, compare o inventário INV-01 (PC-07) com NB-19. F03 está em UTC−3 no arquivo e aparece às 12:03 UTC na tela. Confira os IDs antes de atribuir causa.
+2. Em **Manutenção programada**, PC-07 coincide com CHG-08 entre 12:00 e 12:30. O alerta continua válido. Pergunte quem executou a mudança e se o MFA foi confirmado.
+3. Para testar o fluxo, volte ao primeiro caso e escolha **Escalar**. Escreva um motivo fictício, selecione conta ou dispositivo e confirme. Cancelar descarta a proposta. Aplicar suspende o acesso ao portal apenas no modelo. Reverta manualmente ou avance o relógio 15 minutos. O registro mostra o retorno ao estado liberado.
+4. Exporte a ficha antes de fechar a sessão. Cada hipótese tem relógio e histórico próprios. Não há alterações externas nem coleta de máquinas.
+
+```mermaid
+flowchart LR
+ A[Eventos UTC] --> B[Regra 5 em 10 min]
+ B --> C{Contexto}
+ C --> D[NB-19 desconhecido]
+ C --> E[PC-07 e CHG-08]
+ D --> F[Revisão humana]
+ E --> F
+ F --> G[Decisão registrada]
+```
+
+**Validação local** · Rode `python -m unittest` após instalar as dependências. Oito testes cobrem o correlacionador, os casos e a interface, incluindo motivo obrigatório e retorno ao estado anterior.
+
 [Decisões e triagem](DECISOES.md) · [Roteiro de testes e evidências](TESTES.md)
 
 ## Demonstração no Streamlit
